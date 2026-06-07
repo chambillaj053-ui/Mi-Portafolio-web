@@ -4,113 +4,72 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Portafolio-JOSE CHAMBILLA — Docente de Educación para el Trabajo</title>
+  <meta name="description" content="Portafolio profesional de José Chambilla — docente especializado en Diseño Arquitectónico, proyectos educativos, integración de IA y formación técnica.">
+  <meta property="og:title" content="Portafolio - José Chambilla">
+  <meta property="og:description" content="Docente en Diseño Arquitectónico. Proyectos educativos, Moodle, IA aplicada a la enseñanza.">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_PE">
+  <link rel="canonical" href="/">
+  <link rel="icon" href="/favicon.ico" sizes="64x64">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="preload" as="image" href="/favicon.ico" type="image/x-icon">
+  <link rel="preload" as="image" href="Jose-lineal-640.webp" imagesrcset="Jose-lineal-320.webp 320w, Jose-lineal-640.webp 640w, Jose-lineal-1200.webp 1200w" imagesizes="(max-width:600px) 320px, 640px">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Critical CSS inline: minimal styles required above-the-fold -->
   <style>
-    /* Base typografía y layout */
-    :root{--bg:#f7f7f8;--text:#222;--muted:#666}
-    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; font-size:16px; line-height:1.45; color:var(--text); background:var(--bg); margin:0 1rem 2rem}
-    /* Radios ocultos y contenido tipo pestañas controlado por :checked */
-    input[name="tabs"]{position:fixed;left:-9999px;}
-    /* Mostrar la pestaña cuyo radio está seleccionado (details están dentro de <main>) */
-    #tab-perfil:checked ~ main details#perfil-profesional,
-    #tab-sobre-mi:checked ~ main details#sobre-mi,
-    #tab-experiencia:checked ~ main details#experiencia,
-    #tab-proyectos:checked ~ main details#proyectos,
-    #tab-habilidades:checked ~ main details#habilidades,
-    #tab-evidencias:checked ~ main details#evidencias,
-    #tab-logros:checked ~ main details#logros,
-    #tab-recursos:checked ~ main details#recursos,
-    #tab-testimonios:checked ~ main details#testimonios,
-    #tab-contacto:checked ~ main details#contacto{display:block}
-
-    /* Estilo simple para las entradas del menú (mantener en línea) */
-    .tab-label{cursor:pointer;padding:0.35rem 0.6rem;display:inline-block;border-radius:4px;border:none;background:none;font:inherit;color:var(--text)}
-    .tab-label:hover{background:rgba(0,0,0,0.04)}
-    .tab-label:focus{outline:2px solid rgba(98,0,234,0.18);outline-offset:2px}
-      /* Resaltar el botón de navegación correspondiente cuando su pestaña está activa (rojo + negrita) */
-      nav .tab-label{font-weight:400;transition:color .18s ease, font-weight .12s ease}
-      #tab-sobre-mi:checked ~ nav .tab-label[aria-controls="sobre-mi"],
-      #tab-perfil:checked ~ nav .tab-label[aria-controls="perfil-profesional"],
-      #tab-experiencia:checked ~ nav .tab-label[aria-controls="experiencia"],
-      #tab-proyectos:checked ~ nav .tab-label[aria-controls="proyectos"],
-      #tab-habilidades:checked ~ nav .tab-label[aria-controls="habilidades"],
-      #tab-evidencias:checked ~ nav .tab-label[aria-controls="evidencias"],
-      #tab-logros:checked ~ nav .tab-label[aria-controls="logros"],
-      #tab-recursos:checked ~ nav .tab-label[aria-controls="recursos"],
-      #tab-testimonios:checked ~ nav .tab-label[aria-controls="testimonios"],
-      #tab-contacto:checked ~ nav .tab-label[aria-controls="contacto"]{color:#b71c1c;font-weight:700}
-    nav ul{list-style:none;padding:0;margin:0}
-    nav ul li{display:inline;margin-right:0.5rem}
-
-    /* Reglas para tablas: reemplazan atributos obsoletos cellpadding/cellspacing */
-    table{width:100%;border-collapse:collapse}
-    table th, table td{padding:8px;border:1px solid rgba(0,0,0,0.12);text-align:left}
-
-    /* Centrar títulos del encabezado */
+    :root{--bg:#f7f7f8;--text:#222}
+    html,body{height:100%}
+    body{background:var(--bg);color:var(--text);margin:0 1rem;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;}
+    .skip-link{position:absolute;left:-9999px;top:auto;background:#111;color:#fff;padding:.5rem 1rem;border-radius:4px;z-index:999}
+    .skip-link:focus{left:1rem;top:1rem}
     header{text-align:center;padding-top:1rem}
-    header img{display:block;margin:0.6rem auto}
+    header img{display:block;margin:.6rem auto;max-width:160px;width:30vw;height:auto}
     header h1{color:#c62828;font-size:1.6rem;margin:.2rem 0}
-    header h2{font-size:1rem;color:var(--muted);margin:0}
-
-    /* Preservar ASCII art en pre */
-    header pre{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace; white-space:pre; line-height:1; margin:0 auto; font-size:0.9rem}
-
-    /* Hacer que el header adopte el color de la pestaña activa (radios están antes del header) */
-    #tab-sobre-mi:checked ~ header{background:#fff8e1}
-    #tab-perfil:checked ~ header{background:#e8f5e9}
-    #tab-experiencia:checked ~ header{background:#e3f2fd}
-    #tab-proyectos:checked ~ header{background:#fff3e0}
-    #tab-habilidades:checked ~ header{background:#f3e5f5}
-    #tab-evidencias:checked ~ header{background:#fbe9e7}
-    #tab-logros:checked ~ header{background:#fffde7}
-    #tab-recursos:checked ~ header{background:#e0f2f1}
-    #tab-testimonios:checked ~ header{background:#f1f8e9}
-    #tab-contacto:checked ~ header{background:#efebe9}
-
-    /* Estilos para contenido de pestañas: fondo, padding, borde y transición */
-    details{display:none;margin-top:1rem;padding:0.8rem;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.05);transition:background .18s ease, transform .12s ease}
-    details[open]{transform:translateY(0)}
-    details#sobre-mi{background:#fff8e1}
-    details#perfil-profesional{background:#e8f5e9}
-    details#experiencia{background:#e3f2fd}
-    details#proyectos{background:#fff3e0}
-    details#habilidades{background:#f3e5f5}
-    details#evidencias{background:#fbe9e7}
-    details#logros{background:#fffde7}
-    details#recursos{background:#e0f2f1}
-    details#testimonios{background:#f1f8e9}
-    details#contacto{background:#efebe9}
+    header h2{font-size:1rem;color:#666;margin:0}
   </style>
+
+  <!-- Load full stylesheet non-blocking: preload then swap rel -->
+  <link rel="preload" href="css/styles.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/styles.min.css"></noscript>
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
   <!-- Radios ocultos globales que controlan pestañas (moved arriba para permitir estilos en header) -->
-  <input type="radio" name="tabs" id="tab-sobre-mi" checked>
-  <input type="radio" name="tabs" id="tab-perfil">
-  <input type="radio" name="tabs" id="tab-experiencia">
-  <input type="radio" name="tabs" id="tab-proyectos">
-  <input type="radio" name="tabs" id="tab-habilidades">
-  <input type="radio" name="tabs" id="tab-evidencias">
-  <input type="radio" name="tabs" id="tab-logros">
-  <input type="radio" name="tabs" id="tab-recursos">
-  <input type="radio" name="tabs" id="tab-testimonios">
-  <input type="radio" name="tabs" id="tab-contacto">
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-sobre-mi" checked>
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-perfil">
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-experiencia">
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-proyectos">
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-habilidades">
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-evidencias">
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-logros">
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-recursos">
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-testimonios">
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-contacto">
 
   <!-- Encabezado Principal: aspecto terminal retro con ASCII art -->
   <header id="inicio" role="banner">
-    <pre>
-░▒▓███████▓▒░ ░▒▓██████▓▒░░▒▓███████▓▒░▒▓████████▓▒░▒▓██████▓▒░░▒▓████████▓▒░▒▓██████▓▒░░▒▓█▓▒░      ░▒▓█▓▒░░▒▓██████▓▒░  
-░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
-░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
-░▒▓███████▓▒░░▒▓█▓▒░░▒▓█▓▒░▒▓███████▓▒░  ░▒▓█▓▒░  ░▒▓████████▓▒░▒▓██████▓▒░░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
-░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
-░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
-░▒▓█▓▒░       ░▒▓██████▓▒░░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓██████▓▒░░▒▓████████▓▒░▒▓█▓▒░░▒▓██████▓▒░ 
-
-    </pre>
-    <!-- Foto de perfil: reemplazada por foto del usuario -->
     <p>
-      <img alt="Fotografía de José Chambilla" src="Jose-lineal.png" width="160" height="160">
+      <picture>
+        <source srcset="Jose-lineal-320.webp 320w, Jose-lineal-640.webp 640w, Jose-lineal-1200.webp 1200w" type="image/webp" sizes="(max-width:600px) 320px, 640px">
+        <img alt="Fotografía de José Chambilla" src="Jose-lineal-640.png" srcset="Jose-lineal-320.png 320w, Jose-lineal-640.png 640w, Jose-lineal-1200.png 1200w" sizes="(max-width:600px) 320px, 640px" width="160" height="160" loading="eager">
+      </picture>
     </p>
+    <div class="ascii-wrap">
+    <pre class="ascii-small">
+   ░▒▓███████▓▒░ ░▒▓██████▓▒░░▒▓███████▓▒░▒▓████████▓▒░▒▓██████▓▒░░▒▓████████▓▒░▒▓██████▓▒░░▒▓█▓▒░      ░▒▓█▓▒░░▒▓██████▓▒░  
+   ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+   ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+   ░▒▓███████▓▒░░▒▓█▓▒░░▒▓█▓▒░▒▓███████▓▒░  ░▒▓█▓▒░  ░▒▓████████▓▒░▒▓██████▓▒░░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+   ░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+   ░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+   ░▒▓█▓▒░       ░▒▓██████▓▒░░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓██████▓▒░░▒▓████████▓▒░▒▓█▓▒░░▒▓██████▓▒░ 
+ 
+    </pre>
+    </div>
     <h1>[JOSÉ CHAMBILLA]</h1>
     <h2>Docente de Educación para el Trabajo – Especialidad Diseño Arquitectónico</h2>
     <p><em>"Formando profesionales con pensamiento crítico y habilidades digitales efectivas."</em></p>
@@ -120,21 +79,21 @@
   <nav role="navigation" aria-label="Navegación principal">
     <ul>
       <li><a href="#inicio">Inicio</a></li>
-      <li><button type="button" class="tab-label" aria-controls="sobre-mi" onclick="document.getElementById('tab-sobre-mi').click()">[Sobre mí]</button></li>
-      <li><button type="button" class="tab-label" aria-controls="perfil-profesional" onclick="document.getElementById('tab-perfil').click()">[Perfil]</button></li>
-      <li><button type="button" class="tab-label" aria-controls="experiencia" onclick="document.getElementById('tab-experiencia').click()">[Experiencia]</button></li>
-      <li><button type="button" class="tab-label" aria-controls="proyectos" onclick="document.getElementById('tab-proyectos').click()">[Proyectos]</button></li>
-      <li><button type="button" class="tab-label" aria-controls="habilidades" onclick="document.getElementById('tab-habilidades').click()">[Habilidades]</button></li>
-      <li><button type="button" class="tab-label" aria-controls="evidencias" onclick="document.getElementById('tab-evidencias').click()">[Evidencias]</button></li>
-      <li><button type="button" class="tab-label" aria-controls="logros" onclick="document.getElementById('tab-logros').click()">[Logros]</button></li>
-      <li><button type="button" class="tab-label" aria-controls="recursos" onclick="document.getElementById('tab-recursos').click()">[Recursos]</button></li>
-      <li><button type="button" class="tab-label" aria-controls="testimonios" onclick="document.getElementById('tab-testimonios').click()">[Testimonios]</button></li>
-      <li><button type="button" class="tab-label" aria-controls="contacto" onclick="document.getElementById('tab-contacto').click()">[Contacto]</button></li>
+      <li><label class="tab-label" aria-controls="sobre-mi" for="tab-sobre-mi">[Sobre mí]</label></li>
+      <li><label class="tab-label" aria-controls="perfil-profesional" for="tab-perfil">[Perfil]</label></li>
+      <li><label class="tab-label" aria-controls="experiencia" for="tab-experiencia">[Experiencia]</label></li>
+      <li><label class="tab-label" aria-controls="proyectos" for="tab-proyectos">[Proyectos]</label></li>
+      <li><label class="tab-label" aria-controls="habilidades" for="tab-habilidades">[Habilidades]</label></li>
+      <li><label class="tab-label" aria-controls="evidencias" for="tab-evidencias">[Evidencias]</label></li>
+      <li><label class="tab-label" aria-controls="logros" for="tab-logros">[Logros]</label></li>
+      <li><label class="tab-label" aria-controls="recursos" for="tab-recursos">[Recursos]</label></li>
+      <li><label class="tab-label" aria-controls="testimonios" for="tab-testimonios">[Testimonios]</label></li>
+      <li><label class="tab-label" aria-controls="contacto" for="tab-contacto">[Contacto]</label></li>
     </ul>
     <hr>
   </nav>
 
-  <main role="main">
+  <main id="main-content" role="main">
     <!-- Radios ocultos que controlan pestañas (exclusivas) -->
     <!-- Sección 3: Inicio -->
     <details id="sobre-mi"> 
@@ -161,7 +120,7 @@
     <!-- Comentario: Tabla con formación, especializaciones, certificaciones y competencias -->
     <details id="perfil-profesional">
       <summary><strong>Perfil profesional</strong></summary>
-      <table border="1">
+      <table>
         <tr>
           <th>Formación académica</th>
           <td>
@@ -207,7 +166,7 @@
     <details id="experiencia" >
       <summary><strong>Experiencia laboral</strong></summary>
       <pre>==================== Cronología profesional (más reciente → antigua) ====================</pre>
-      <table border="1">
+      <table>
         <tr>
           <th>Institución</th>
           <th>Cargo</th>
@@ -252,7 +211,7 @@
     <!-- Sección 6: Proyectos Destacados (pestaña) -->
     <details id="proyectos">
       <summary><strong>Proyectos destacados</strong></summary>
-      <table border="1">
+      <table>
         <tr>
           <th>Nombre del proyecto</th>
           <th>Descripción</th>
@@ -383,7 +342,7 @@
     <!-- Sección 12: Contacto (pestaña) -->
     <details id="contacto">
       <summary><strong>Contacto</strong></summary>
-      <table border="1">
+      <table>
         <tr>
           <th>Correo electrónico</th>
           <td>jchambilla@gmail.com</td>

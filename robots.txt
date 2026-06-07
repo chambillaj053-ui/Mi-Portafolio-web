@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+# Sitemap (uncomment and set if available)
+# Sitemap: /sitemap.xml
