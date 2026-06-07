@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portafolio-JOSE CHAMBILLA — Docente de Educación para el Trabajo</title>
+  <style>
+    /* Radios ocultos y contenido tipo pestañas controlado por :checked */
+    input[name="tabs"]{position:fixed;left:-9999px;}
+    details{display:none;margin-top:1rem}
+    /* Mostrar la pestaña cuyo radio está seleccionado */
+    #tab-perfil:checked ~ details#perfil-profesional,
+    #tab-sobre-mi:checked ~ details#sobre-mi,
+    #tab-experiencia:checked ~ details#experiencia,
+    #tab-proyectos:checked ~ details#proyectos,
+    #tab-habilidades:checked ~ details#habilidades,
+    #tab-evidencias:checked ~ details#evidencias,
+    #tab-logros:checked ~ details#logros,
+    #tab-recursos:checked ~ details#recursos,
+    #tab-testimonios:checked ~ details#testimonios,
+    #tab-contacto:checked ~ details#contacto{
+      display:block;
+    }
+    /* Estilo simple para las entradas del menú (mantener en línea) */
+    .tab-label{cursor:pointer;padding:0 .6rem;display:inline-block;border:none;background:none;font:inherit}
+    nav ul{list-style:none;padding:0;margin:0}
+    nav ul li{display:inline;margin-right:0.6rem}
+    /* Reglas para tablas: reemplazan atributos obsoletos cellpadding/cellspacing */
+    table{width:100%;border-collapse:collapse}
+    table th, table td{padding:6px;border:1px solid #000;text-align:left}
+    /* Centrar títulos del encabezado */
+    header{text-align:center}
+    header img{display:block;margin:0.6rem auto}
+    header h1{color:#c62828}
+
+    /* Estilos para contenido de pestañas: fondo y padding por sección */
+    details{display:none;margin-top:1rem;padding:1rem;border-radius:6px}
+    details#sobre-mi{background:#fff8e1}
+    details#perfil-profesional{background:#e8f5e9}
+    details#experiencia{background:#e3f2fd}
+    details#proyectos{background:#fff3e0}
+    details#habilidades{background:#f3e5f5}
+    details#evidencias{background:#fbe9e7}
+    details#logros{background:#fffde7}
+    details#recursos{background:#e0f2f1}
+    details#testimonios{background:#f1f8e9}
+    details#contacto{background:#efebe9}
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado Principal: aspecto terminal retro con ASCII art -->
+  <header id="inicio" role="banner">
+    <pre>
+░▒▓███████▓▒░ ░▒▓██████▓▒░░▒▓███████▓▒░▒▓████████▓▒░▒▓██████▓▒░░▒▓████████▓▒░▒▓██████▓▒░░▒▓█▓▒░      ░▒▓█▓▒░░▒▓██████▓▒░  
+░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+░▒▓███████▓▒░░▒▓█▓▒░░▒▓█▓▒░▒▓███████▓▒░  ░▒▓█▓▒░  ░▒▓████████▓▒░▒▓██████▓▒░░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░▒▓█▓▒░░▒▓█▓▒░ 
+░▒▓█▓▒░       ░▒▓██████▓▒░░▒▓█▓▒░░▒▓█▓▒░ ░▒▓█▓▒░  ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░      ░▒▓██████▓▒░░▒▓████████▓▒░▒▓█▓▒░░▒▓██████▓▒░ 
+
+    </pre>
+    <!-- Foto de perfil: reemplazada por foto del usuario -->
+    <p>
+      <img alt="Fotografía de José Chambilla" src="Jose-lineal.png" width="160" height="160">
+    </p>
+    <h1>[JOSÉ CHAMBILLA]</h1>
+    <h2>Docente de Educación para el Trabajo – Especialidad Diseño Arquitectónico</h2>
+    <p><em>"Formando profesionales con pensamiento crítico y habilidades digitales efectivas."</em></p>
+    <hr>
+  </header>
+  <!-- Menú de Navegación: enlaces internos (anclas) -->
+  <nav role="navigation" aria-label="Navegación principal">
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><button type="button" class="tab-label" aria-controls="sobre-mi" onclick="document.getElementById('tab-sobre-mi').checked=true">[Sobre mí]</button></li>
+      <li><button type="button" class="tab-label" aria-controls="perfil-profesional" onclick="document.getElementById('tab-perfil').checked=true">[Perfil]</button></li>
+      <li><button type="button" class="tab-label" aria-controls="experiencia" onclick="document.getElementById('tab-experiencia').checked=true">[Experiencia]</button></li>
+      <li><button type="button" class="tab-label" aria-controls="proyectos" onclick="document.getElementById('tab-proyectos').checked=true">[Proyectos]</button></li>
+      <li><button type="button" class="tab-label" aria-controls="habilidades" onclick="document.getElementById('tab-habilidades').checked=true">[Habilidades]</button></li>
+      <li><button type="button" class="tab-label" aria-controls="evidencias" onclick="document.getElementById('tab-evidencias').checked=true">[Evidencias]</button></li>
+      <li><button type="button" class="tab-label" aria-controls="logros" onclick="document.getElementById('tab-logros').checked=true">[Logros]</button></li>
+      <li><button type="button" class="tab-label" aria-controls="recursos" onclick="document.getElementById('tab-recursos').checked=true">[Recursos]</button></li>
+      <li><button type="button" class="tab-label" aria-controls="testimonios" onclick="document.getElementById('tab-testimonios').checked=true">[Testimonios]</button></li>
+      <li><button type="button" class="tab-label" aria-controls="contacto" onclick="document.getElementById('tab-contacto').checked=true">[Contacto]</button></li>
+    </ul>
+    <hr>
+  </nav>
+
+  <main role="main">
+    <!-- Radios ocultos que controlan pestañas (exclusivas) -->
+    <input type="radio" name="tabs" id="tab-sobre-mi" checked>
+    <input type="radio" name="tabs" id="tab-perfil">
+    <input type="radio" name="tabs" id="tab-experiencia">
+    <input type="radio" name="tabs" id="tab-proyectos">
+    <input type="radio" name="tabs" id="tab-habilidades">
+    <input type="radio" name="tabs" id="tab-evidencias">
+    <input type="radio" name="tabs" id="tab-logros">
+    <input type="radio" name="tabs" id="tab-recursos">
+    <input type="radio" name="tabs" id="tab-testimonios">
+    <input type="radio" name="tabs" id="tab-contacto">
+    <!-- Sección 3: Inicio -->
+    <details id="sobre-mi"> 
+      <summary><strong>Sobre-mi</strong></summary>
+      <article>
+        <h3>Biografía profesional</h3>
+        <p>Soy docente de Educación para el Trabajo con especialidad en Diseño Arquitectónico, con muchos años dedicados a la formación técnica y al diseño curricular orientado a competencias. He trabajado en instituciones educativas y centros de formación técnica en Tacna, Callao y Lima, PERÚ, liderando proyectos de innovación educativa.</p>
+
+        <h3>Filosofía educativa</h3>
+        <p>Mi enfoque combina práctica y teoría: promover el aprendizaje activo, la resolución de problemas reales y el uso responsable de tecnologías emergentes para potenciar el desarrollo profesional de los estudiantes.</p>
+
+        <h3>Objetivos profesionales</h3>
+        <ul>
+          <li>Desarrollar experiencias de aprendizaje basadas en proyectos con integración de IA.</li>
+          <li>Implementar entornos virtuales y herramientas colaborativas para la enseñanza técnica.</li>
+          <li>Capacitar a docentes y estudiantes en competencias digitales modernas.</li>
+        </ul>
+      </article>
+    </details>
+
+    <!-- A partir de aquí, se organizan las secciones principales en elementos tipo pestañas usando <details> -->
+
+    <!-- Sección 4: Perfil Profesional (pestaña) -->
+    <!-- Comentario: Tabla con formación, especializaciones, certificaciones y competencias -->
+    <details id="perfil-profesional">
+      <summary><strong>Perfil profesional</strong></summary>
+      <table border="1">
+        <tr>
+          <th>Formación académica</th>
+          <td>
+            <ul>
+              <li>Título: Licenciatura en Educación – mención Diseño Arquitectónico (Universidad Nacional de Educación - Lima)</li>
+              <li>Tecnólogo en Computación e Informática (Instituto Técnico "ABACO")</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>Especializaciones</th>
+          <td>
+            <ul>
+              <li>Diseño Instruccional para entornos virtuales</li>
+              <li>Integración de IA en procesos educativos</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>Certificaciones</th>
+          <td>
+            <ul>
+              <li>Certificación en Moodle LMS (Nivel Avanzado)</li>
+              <li>Google for Education – Certified Trainer</li>
+              <li>Curso de AutoCAD aplicado a diseño técnico</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>Competencias digitales</th>
+          <td>
+            <ul>
+              <li>Diseño de cursos online, evaluaciones y rúbricas</li>
+              <li>Administración de plataformas LMS</li>
+              <li>Automatización básica y uso de herramientas colaborativas</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </details>
+
+    <!-- Sección 5: Experiencia Laboral (pestaña) -->
+    <details id="experiencia" >
+      <summary><strong>Experiencia laboral</strong></summary>
+      <pre>==================== Cronología profesional (más reciente → antigua) ====================</pre>
+      <table border="1">
+        <tr>
+          <th>Institución</th>
+          <th>Cargo</th>
+          <th>Periodo</th>
+          <th>Principales logros</th>
+        </tr>
+        <tr>
+          <td>I. E. "POLITÉCNICO NACIONAL DEL CALLAO</td>
+          <td>Docente de Informática y Coordinador de Proyectos</td>
+          <td>2000 – 2014</td>
+          <td>
+            <ul>
+              <li>Implementación de módulo de Diseño en 3D aplicada a la enseñanza (piloto con 120 estudiantes).</li>
+              <li>Creación de un repositorio de recursos digitales para docentes.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td>I. E. NUESTRA SEÑORA DE GUADALUPE</td>
+          <td>Coordinador de Innovación y Soporte Técnico</td>
+          <td>2017 – 2020</td>
+          <td>
+            <ul>
+              <li>Modernización de laboratorios informáticos y formación docente en Google Classroom.</li>
+              <li>Diseño curricular orientado a competencias laborales.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td>I. E. MARIANO MELGAR</td>
+          <td>Instructor de Diseño CAD con Software Libre (GNu/Linux)</td>
+          <td>2021 – Presente</td>
+          <td>
+            <ul>
+              <li>Formación técnica para estudiantes y profesionales en Diseño CAD 2D-3D y administración básica de compuradoras personales con GNu/Linux.</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </details>
+
+    <!-- Sección 6: Proyectos Destacados (pestaña) -->
+    <details id="proyectos">
+      <summary><strong>Proyectos destacados</strong></summary>
+      <table border="1">
+        <tr>
+          <th>Nombre del proyecto</th>
+          <th>Descripción</th>
+          <th>Tecnologías</th>
+          <th>Estado</th>
+        </tr>
+        <tr>
+          <td>AI-Tutor Educativo</td>
+          <td>Integración de modelos de IA para generar retroalimentación automática en actividades prácticas.</td>
+          <td>ChatGPT, Python (scripts de backend), Moodle</td>
+          <td>En curso</td>
+        </tr>
+        <tr>
+          <td>Portal de Recursos Web Educativos</td>
+          <td>Diseño de un repositorio web con materiales interactivos para docentes y estudiantes.</td>
+          <td>HTML, recursos multimedia, Genially</td>
+          <td>Completado</td>
+        </tr>
+        <tr>
+          <td>Moodle: Campus Técnico</td>
+          <td>Implementación y administración de plataforma Moodle con cursos y evaluaciones.</td>
+          <td>Moodle, PHP, SQL</td>
+          <td>Operativo</td>
+        </tr>
+        <tr>
+          <td>Google Classroom: Curso Virtual</td>
+          <td>Diseño e implementación de un curso virtual usando Google Classroom y herramientas colaborativas.</td>
+          <td>Google Classroom, Drive, Forms</td>
+          <td>Completado</td>
+        </tr>
+        <tr>
+          <td>Manual AutoCAD para Dibujo Técnico</td>
+          <td>Guía práctica y ejercicios para estudiantes de dibujo técnico en AutoCAD.</td>
+          <td>AutoCAD, PDF</td>
+          <td>Publicado</td>
+        </tr>
+        <tr>
+          <td>Servidor Linux Educativo</td>
+          <td>Despliegue de servidor Linux para prácticas de administración y servicios básicos.</td>
+          <td>Linux (Ubuntu, Fedora, Debian)</td>
+          <td>Operativo</td>
+        </tr>
+      </table>
+    </details>
+
+    <!-- Sección 7: Habilidades Técnicas (pestaña) -->
+    <details id="habilidades">
+      <summary><strong>Habilidades técnicas</strong></summary>
+      <pre>-- Habilidades organizadas --</pre>
+
+      <h3>Ofimática</h3>
+      <ul>
+        <li>LibreOffice</li>
+        <li>Office</li>
+        <li>Apache Office</li>
+      </ul>
+
+      <h3>Desarrollo Web</h3>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+
+      <h3>Diseño</h3>
+      <ul>
+        <li>LibreCAD</li>
+        <li>AutoCAD</li>
+        <li>FreeCAD</li>
+      </ul>
+
+      <h3>Inteligencia Artificial</h3>
+      <ul>
+        <li>ChatGPT</li>
+        <li>Gemini</li>
+        <li>DeepSeek</li>
+      </ul>
+    </details>
+
+    <!-- Sección 8: Portafolio de Evidencias (pestaña) -->
+    <details id="evidencias">
+      <summary><strong>Portafolio de evidencias</strong></summary>
+      <pre>|| Enlaces a materiales (reemplazar con URLs reales) ||</pre>
+      <ul>
+        <li><a href="#" title="Proyecto AI-Tutor">Proyecto AI-Tutor (documentación)</a></li>
+        <li><a href="#" title="Manual AutoCAD">Manual AutoCAD (PDF)</a></li>
+        <li><a href="#" title="Presentación Diseño Web Educativo">Presentación Diseño Web Educativo (PPT)</a></li>
+        <li><a href="#" title="Video Curso Moodle">Video: Implementación Moodle (MP4)</a></li>
+        <li><a href="#" title="Carpeta de recursos">Carpeta de recursos y ejercicios (ZIP)</a></li>
+      </ul>
+    </details>
+
+    <!-- Sección 9: Logros y Reconocimientos (pestaña) -->
+    <details id="logros">
+      <summary><strong>Logros y reconocimientos</strong></summary>
+      <ol>
+        <li>Premio a la Innovación Pedagógica (Buenas Prácticas) – MINEDU (2020).</li>
+        <li>Docente destacado en integración tecnológica – I.E NSG (2024).</li>
+        <li>Capacitación: Aprendizaje Basado en Proyectos con Tecnología (2025).</li>
+        <li>Certificación Asistente Tecnológico – DREC-Callao (2016).</li>
+      </ol>
+    </details>
+
+    <!-- Sección 10: Recursos Educativos (pestaña) -->
+    <details id="recursos">
+      <summary><strong>Recursos educativos</strong></summary>
+      <ul>
+        <li>Guía práctica: "Introducción a LibreCAD yAutoCAD para estudiantes técnicos".</li>
+        <li>Paquete de actividades: "Laboratorio de Linux para principiantes".</li>
+        <li>Serie de microcursos: "Herramientas de colaboración con Google Workspace".</li>
+        <li>Banco de rúbricas y evaluaciones para proyectos técnicos.</li>
+      </ul>
+    </details>
+
+    <!-- Sección 11: Testimonios (pestaña) -->
+    <details id="testimonios">
+      <summary><strong>Testimonios</strong></summary>
+      <blockquote>
+        "El curso sobre LibreCAD yAutoCAD fue práctico y accesible; el docente explicó conceptos complejos con claridad." — María P., exalumna.
+      </blockquote>
+      <blockquote>
+        "Su implementación de Moodle mejoró la comunicación con estudiantes y facilitó la evaluación continua." — Carlos R., colega.
+      </blockquote>
+      <blockquote>
+        "Las actividades con IA nos permitieron comprender aplicaciones reales en el aula." — José L., estudiante.
+      </blockquote>
+    </details>
+
+    <!-- Sección 12: Contacto (pestaña) -->
+    <details id="contacto">
+      <summary><strong>Contacto</strong></summary>
+      <table border="1">
+        <tr>
+          <th>Correo electrónico</th>
+          <td>jchambilla@gmail.com</td>
+        </tr>
+        <tr>
+          <th>Teléfono</th>
+          <td>+51 960 146 683</td>
+        </tr>
+        <tr>
+          <th>LinkedIn</th>
+          <td><a href="#" title="LinkedIn">linkedin.com/in/jose-chambilla-ramos</a></td>
+        </tr>
+        <tr>
+          <th>GitHub</th>
+          <td><a href="#" title="GitHub">github.com/josechambilla</a></td>
+        </tr>
+        <tr>
+          <th>Ubicación</th>
+          <td>Lima, Perú</td>
+        </tr>
+      </table>
+    </details>
+
+  </main>
