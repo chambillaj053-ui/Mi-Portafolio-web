@@ -45,11 +45,12 @@
   <noscript><link rel="stylesheet" href="css/styles.min.css"></noscript>
 </head>
 <body>
-
+  <div class="page-shell">
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
   <!-- Radios ocultos globales que controlan pestañas (moved arriba para permitir estilos en header) -->
-  <input class="visually-hidden" type="radio" name="tabs" id="tab-sobre-mi" checked>
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-inicio" checked>
+  <input class="visually-hidden" type="radio" name="tabs" id="tab-sobre-mi">
   <input class="visually-hidden" type="radio" name="tabs" id="tab-perfil">
   <input class="visually-hidden" type="radio" name="tabs" id="tab-experiencia">
   <input class="visually-hidden" type="radio" name="tabs" id="tab-proyectos">
@@ -61,13 +62,11 @@
   <input class="visually-hidden" type="radio" name="tabs" id="tab-contacto">
 
   <!-- Encabezado Principal: aspecto terminal retro con ASCII art -->
-  <header id="inicio" role="banner">
-    <p>
-      <picture>
+  <header id="inicio" role="banner" class="hero">
+    <p><picture>
         <source srcset="Jose-lineal-320.webp 320w, Jose-lineal-640.webp 640w, Jose-lineal-1200.webp 1200w" type="image/webp" sizes="(max-width:600px) 320px, 640px">
         <img alt="Fotografía de José Chambilla" src="Jose-lineal-640.png" srcset="Jose-lineal-320.png 320w, Jose-lineal-640.png 640w, Jose-lineal-1200.png 1200w" sizes="(max-width:600px) 320px, 640px" width="160" height="160" loading="eager">
-      </picture>
-    </p>
+      </picture></p>
     <div class="ascii-wrap">
     <pre class="ascii-small">
    ░▒▓███████▓▒░ ░▒▓██████▓▒░░▒▓███████▓▒░▒▓████████▓▒░▒▓██████▓▒░░▒▓████████▓▒░▒▓██████▓▒░░▒▓█▓▒░      ░▒▓█▓▒░░▒▓██████▓▒░  
@@ -81,33 +80,36 @@
     </pre>
     </div>
     <h1>[JOSÉ CHAMBILLA]</h1>
-    <h2>Docente de Educación para el Trabajo – Especialidad Diseño Arquitectónico</h2>
-    <p><em>"Formando profesionales con pensamiento crítico y habilidades digitales efectivas."</em></p>
-    <hr>
+    <h2>Docente de Educación para el Trabajo · Especialidad Diseño Arquitectónico</h2>
+    <p><em>"Formando profesionales con pensamiento crítico, creatividad técnica y competencias digitales efectivas."</em></p>
+    <p class="hero-summary">Especialista en formación técnica, diseño curricular, plataformas educativas y proyectos de innovación con enfoque práctico y humano.</p>
   </header>
   <!-- Menú de Navegación: enlaces internos (anclas) -->
-  <nav role="navigation" aria-label="Navegación principal">
+  <nav class="sticky-nav" role="navigation" aria-label="Navegación principal">
     <ul>
-      <li><a href="#inicio">Inicio</a></li>
-      <li><label class="tab-label" aria-controls="sobre-mi" for="tab-sobre-mi">[Sobre mí]</label></li>
-      <li><label class="tab-label" aria-controls="perfil-profesional" for="tab-perfil">[Perfil]</label></li>
-      <li><label class="tab-label" aria-controls="experiencia" for="tab-experiencia">[Experiencia]</label></li>
-      <li><label class="tab-label" aria-controls="proyectos" for="tab-proyectos">[Proyectos]</label></li>
-      <li><label class="tab-label" aria-controls="habilidades" for="tab-habilidades">[Habilidades]</label></li>
-      <li><label class="tab-label" aria-controls="evidencias" for="tab-evidencias">[Evidencias]</label></li>
-      <li><label class="tab-label" aria-controls="logros" for="tab-logros">[Logros]</label></li>
-      <li><label class="tab-label" aria-controls="recursos" for="tab-recursos">[Recursos]</label></li>
-      <li><label class="tab-label" aria-controls="testimonios" for="tab-testimonios">[Testimonios]</label></li>
-      <li><label class="tab-label" aria-controls="contacto" for="tab-contacto">[Contacto]</label></li>
+      <li><label class="tab-label" aria-controls="inicio" for="tab-inicio">Inicio</label></li>
+      <li><label class="tab-label" aria-controls="sobre-mi" for="tab-sobre-mi">Sobre mí</label></li>
+      <li><label class="tab-label" aria-controls="perfil-profesional" for="tab-perfil">Perfil</label></li>
+      <li><label class="tab-label" aria-controls="experiencia" for="tab-experiencia">Experiencia</label></li>
+      <li><label class="tab-label" aria-controls="proyectos" for="tab-proyectos">Proyectos</label></li>
+      <li><label class="tab-label" aria-controls="habilidades" for="tab-habilidades">Habilidades</label></li>
+      <li><label class="tab-label" aria-controls="evidencias" for="tab-evidencias">Evidencias</label></li>
+      <li><label class="tab-label" aria-controls="logros" for="tab-logros">Logros</label></li>
+      <li><label class="tab-label" aria-controls="recursos" for="tab-recursos">Recursos</label></li>
+      <li><label class="tab-label" aria-controls="testimonios" for="tab-testimonios">Testimonios</label></li>
+      <li><label class="tab-label" aria-controls="contacto" for="tab-contacto">Contacto</label></li>
     </ul>
     <hr>
   </nav>
-
   <main id="main-content" role="main">
     <!-- Radios ocultos que controlan pestañas (exclusivas) -->
     <!-- Sección 3: Inicio -->
-    <details id="sobre-mi"> 
-      <summary><strong>Sobre-mi</strong></summary>
+    <details class="section-card" id="Inicio"> 
+      <summary><strong>Inicio</strong></summary>
+    </details>
+
+    <details class="section-card" id="sobre-mi"> 
+      <summary><strong>Sobre mi</strong></summary>
       <article>
         <h3>Biografía profesional</h3>
         <p>Soy docente de Educación para el Trabajo con especialidad en Diseño Arquitectónico, con muchos años dedicados a la formación técnica y al diseño curricular orientado a competencias. He trabajado en instituciones educativas y centros de formación técnica en Tacna, Callao y Lima, PERÚ, liderando proyectos de innovación educativa.</p>
@@ -128,7 +130,7 @@
 
     <!-- Sección 4: Perfil Profesional (pestaña) -->
     <!-- Comentario: Tabla con formación, especializaciones, certificaciones y competencias -->
-    <details id="perfil-profesional">
+    <details class="section-card" id="perfil-profesional">
       <summary><strong>Perfil profesional</strong></summary>
       <table>
         <tr>
@@ -173,7 +175,7 @@
     </details>
 
     <!-- Sección 5: Experiencia Laboral (pestaña) -->
-    <details id="experiencia" >
+    <details class="section-card" id="experiencia" >
       <summary><strong>Experiencia laboral</strong></summary>
       <table>
         <tr>
@@ -218,7 +220,7 @@
     </details>
 
     <!-- Sección 6: Proyectos Destacados (pestaña) -->
-    <details id="proyectos">
+    <details class="section-card" id="proyectos">
       <summary><strong>Proyectos destacados</strong></summary>
       <table>
         <tr>
@@ -267,7 +269,7 @@
     </details>
 
     <!-- Sección 7: Habilidades Técnicas (pestaña) -->
-    <details id="habilidades">
+    <details class="section-card" id="habilidades">
       <summary><strong>Habilidades técnicas</strong></summary>
 
       <h3>Ofimática</h3>
@@ -286,9 +288,9 @@
 
       <h3>Diseño</h3>
       <ul>
-        <li>LibreCAD</li>
-        <li>AutoCAD</li>
-        <li>FreeCAD</li>
+        <li>LibreCAD 2D</li>
+        <li>AutoCAD 3D</li>
+        <li>FreeCAD 3D</li>
       </ul>
 
       <h3>Inteligencia Artificial</h3>
@@ -300,7 +302,7 @@
     </details>
 
     <!-- Sección 8: Portafolio de Evidencias (pestaña) -->
-    <details id="evidencias">
+    <details class="section-card" id="evidencias">
       <summary><strong>Portafolio de evidencias:</strong></summary>
       <pre>Links de acceso a Evidencias:</pre>
       <ul>
@@ -313,7 +315,7 @@
     </details>
 
     <!-- Sección 9: Logros y Reconocimientos (pestaña) -->
-    <details id="logros">
+    <details class="section-card" id="logros">
       <summary><strong>Logros y reconocimientos</strong></summary>
       <ol>
         <li>Premio a la Innovación Pedagógica (Buenas Prácticas) – MINEDU (2020).</li>
@@ -324,7 +326,7 @@
     </details>
 
     <!-- Sección 10: Recursos Educativos (pestaña) -->
-    <details id="recursos">
+    <details class="section-card" id="recursos">
       <summary><strong>Recursos educativos</strong></summary>
       <ul>
         <li>Guía práctica: "Introducción a LibreCAD y AutoCAD para estudiantes técnicos".</li>
@@ -335,7 +337,7 @@
     </details>
 
     <!-- Sección 11: Testimonios (pestaña) -->
-    <details id="testimonios">
+    <details class="section-card" id="testimonios">
       <summary><strong>Testimonios</strong></summary>
       <blockquote>
         "El curso sobre LibreCAD y AutoCAD fue práctico y accesible; el docente explicó conceptos complejos con claridad." — María P., exalumna.
@@ -349,7 +351,7 @@
     </details>
 
     <!-- Sección 12: Contacto (pestaña) -->
-    <details id="contacto">
+    <details class="section-card" id="contacto">
       <summary><strong>Contacto</strong></summary>
       <table>
         <tr>
@@ -376,6 +378,305 @@
     </details>
 
   </main>
-  
+
+  <footer class="site-footer">
+    <p>© 2026 José Chambilla · Lima, Perú</p>
+    <div class="footer-links">
+      <a href="mailto:jchambilla@gmail.com">Correo</a>
+      <a href="https://github.com/josechambilla" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/jose-chambilla-ramos/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+  </div>
+
+  <style>
+    :root {
+      --primary:#b11f2d;
+      --primary-dark:#8c1622;
+      --accent:#f4c542;
+      --surface:#ffffff;
+      --surface-soft:#f7f9fc;
+      --text:#1f2933;
+      --muted:#556372;
+      --border:#e6ebf0;
+      --shadow:0 14px 36px rgba(17, 24, 39, 0.08);
+    }
+
+    body {
+      margin:0;
+      background:linear-gradient(180deg, #f8f9fb 0%, #f3f5f8 100%);
+      color:var(--text);
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height:1.65;
+    }
+
+    .page-shell {
+      max-width:1120px;
+      margin:0 auto;
+      padding:1rem 1rem 2rem;
+    }
+
+    .hero {
+      text-align:center;
+      padding:2rem 1rem 1.5rem;
+      background:rgba(255,255,255,0.87);
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero img {
+      display:block;
+      margin:.6rem auto;
+      max-width:180px;
+      width:min(32vw, 180px);
+      height:auto;
+      border-radius:50%;
+      border:4px solid rgba(177,31,45,0.12);
+      box-shadow:0 10px 22px rgba(17,24,39,0.13);
+    }
+
+    .hero h1 {
+      color:var(--primary);
+      margin:0.3rem 0 0.4rem;
+      font-size:clamp(1.5rem, 2.3vw, 2rem);
+      letter-spacing:0.04em;
+    }
+
+    .hero h2 {
+      margin:0;
+      font-size:clamp(1rem, 1.8vw, 1.2rem);
+      color:var(--muted);
+    }
+
+    .hero em {
+      display:inline-block;
+      margin-top:.7rem;
+      color:#4b5563;
+      font-size:1.03rem;
+    }
+
+    .hero-actions {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:.8rem;
+      margin:1rem 0 .8rem;
+    }
+
+    .button {
+      display:inline-block;
+      padding:.75rem 1.1rem;
+      border-radius:999px;
+      font-weight:700;
+      transition:transform .2s ease, box-shadow .2s ease;
+      text-decoration:none;
+    }
+
+    .button:hover {
+      transform:translateY(-2px);
+      text-decoration:none;
+    }
+
+    .button.primary {
+      background:var(--primary);
+      color:#fff;
+      box-shadow:0 10px 22px rgba(177,31,45,0.22);
+    }
+
+    .button.secondary {
+      background:#fff;
+      color:var(--primary-dark);
+      border:1px solid rgba(177,31,45,0.18);
+    }
+
+    .hero-summary {
+      max-width:760px;
+      margin:0 auto;
+      color:var(--muted);
+      font-size:1rem;
+    }
+
+    .sticky-nav {
+      position:sticky;
+      top:0;
+      z-index:20;
+      margin-top:1rem;
+      padding:.7rem 0;
+      background:rgba(248, 249, 251, 0.95);
+      backdrop-filter:blur(10px);
+      border-radius:16px;
+      border:1px solid var(--border);
+      box-shadow:0 8px 24px rgba(17,24,39,0.06);
+    }
+
+    .sticky-nav ul {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:.45rem;
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .sticky-nav li {
+      margin:0;
+    }
+
+    .tab-label {
+      display:inline-block;
+      padding:.55rem .8rem;
+      border-radius:999px;
+      cursor:pointer;
+      color:var(--text);
+      font-weight:600;
+      transition:background .2s ease, color .2s ease;
+    }
+
+    .tab-label:hover,
+    .tab-label.active {
+      background:rgba(177,31,45,0.1);
+      color:var(--primary);
+    }
+
+    main {
+      display:grid;
+      gap:1rem;
+      margin-top:1rem;
+    }
+
+    .section-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      padding:1rem 1.15rem;
+    }
+
+    .section-card summary {
+      cursor:pointer;
+      font-size:1.05rem;
+      font-weight:700;
+      color:var(--primary-dark);
+      list-style:none;
+      padding:.3rem 0;
+    }
+
+    .section-card summary::-webkit-details-marker {
+      display:none;
+    }
+
+    .section-card[open] summary {
+      margin-bottom:.75rem;
+    }
+
+    .section-card h3 {
+      margin:0.8rem 0 0.4rem;
+      color:var(--primary-dark);
+    }
+
+    .section-card p,
+    .section-card li,
+    .section-card blockquote {
+      color:#374151;
+    }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:12px;
+    }
+
+    th,
+    td {
+      padding:.75rem;
+      border-bottom:1px solid var(--border);
+      vertical-align:top;
+      text-align:left;
+    }
+
+    th {
+      background:var(--surface-soft);
+      color:var(--primary-dark);
+      font-weight:700;
+    }
+
+    a {
+      color:var(--primary);
+      text-decoration:none;
+    }
+
+    a:hover {
+      text-decoration:underline;
+    }
+
+    .site-footer {
+      margin-top:1.5rem;
+      padding:1rem 0 .4rem;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+    }
+
+    .footer-links {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:.9rem;
+      margin-top:.45rem;
+    }
+
+    @media (max-width:700px) {
+      .page-shell { padding:0.7rem 0.7rem 1.5rem; }
+      .hero { padding:1.3rem .8rem 1rem; }
+      .sticky-nav { padding:.55rem 0; }
+      .sticky-nav ul { justify-content:flex-start; padding:0 .2rem; }
+      .section-card { padding:0.9rem 0.95rem; }
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = Array.from(document.querySelectorAll('main > details'));
+      const navLabels = Array.from(document.querySelectorAll('.tab-label'));
+
+      const setActive = (id) => {
+        navLabels.forEach((label) => {
+          label.classList.toggle('active', label.getAttribute('aria-controls') === id);
+        });
+      };
+
+      sections.forEach((detail) => {
+        detail.addEventListener('toggle', () => {
+          if (detail.open) {
+            sections.forEach((other) => {
+              if (other !== detail) other.open = false;
+            });
+            setActive(detail.id);
+          }
+        });
+      });
+
+      navLabels.forEach((label) => {
+        label.addEventListener('click', () => {
+          const targetId = label.getAttribute('aria-controls');
+          const targetDetail = document.getElementById(targetId);
+          if (targetDetail) {
+            sections.forEach((section) => {
+              section.open = section.id === targetId;
+            });
+            setActive(targetId);
+          }
+        });
+      });
+
+      const initial = sections.find((section) => section.open) || sections[0];
+      if (initial) {
+        setActive(initial.id);
+      }
+    });
+  </script>
 </body>
 </html>
