@@ -335,6 +335,25 @@
           <td>Lima, Perú</td>
         </tr>
       </table>
+      <div class="contact-form-wrap">
+        <p>Envíame un mensaje directo. Todos los campos marcados con <strong>*</strong> son obligatorios.</p>
+        <form id="contact-form" class="contact-form" action="mailto:jchambilla@gmail.com" method="post" enctype="text/plain" accept-charset="UTF-8" novalidate>
+          <p id="contact-form-message" class="form-message" aria-live="polite"></p>
+          <div class="form-grid">
+            <label for="name">Nombre completo *</label>
+            <input id="name" name="Nombre" type="text" placeholder="Tu nombre" required>
+            <label for="email">Correo electrónico *</label>
+            <input id="email" name="Correo" type="email" placeholder="tucorreo@ejemplo.com" required>
+            <label for="subject">Asunto *</label>
+            <input id="subject" name="Asunto" type="text" placeholder="Tema del mensaje" required>
+            <label for="phone">Teléfono</label>
+            <input id="phone" name="Teléfono" type="tel" placeholder="+51 9xx xxx xxx">
+          </div>
+          <label for="message">Mensaje *</label>
+          <textarea id="message" name="Mensaje" rows="6" placeholder="Escribe tu consulta aquí" required></textarea>
+          <button class="button primary" type="submit">Enviar mensaje</button>
+        </form>
+      </div>
     </section>
 
   </main>
@@ -638,12 +657,64 @@
       margin-top:.45rem;
     }
 
+    .contact-form-wrap {
+      margin-top:1.5rem;
+    }
+
+    .contact-form {
+      display:grid;
+      gap:1rem;
+    }
+
+    .form-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+
+    .contact-form label {
+      display:block;
+      font-weight:600;
+      margin-bottom:.35rem;
+      color:var(--primary-dark);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width:100%;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:.85rem 1rem;
+      font:inherit;
+      color:var(--text);
+      background:#fff;
+      transition:border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline:none;
+      border-color:rgba(177,31,45,0.5);
+      box-shadow:0 0 0 4px rgba(177,31,45,0.12);
+    }
+
+    .contact-form textarea {
+      min-height:150px;
+      resize:vertical;
+    }
+
+    .contact-form p {
+      margin:0 0 1rem;
+      color:#475569;
+    }
+
     @media (max-width:700px) {
       .page-shell { padding:0.7rem 0.7rem 1.5rem; }
       .hero { padding:1.3rem .8rem 1rem; }
       .sticky-nav { padding:.55rem 0; }
       .sticky-nav ul { justify-content:flex-start; padding:0 .2rem; }
       .section-card { padding:0.9rem 0.95rem; }
+      .form-grid { grid-template-columns:1fr; }
     }
   </style>
 
@@ -698,6 +769,37 @@
       const initial = sections.find((section) => section.classList.contains('active')) || sections[0];
       if (initial) {
         setActive(initial.id);
+      }
+
+      const contactForm = document.getElementById('contact-form');
+      const contactMessage = document.getElementById('contact-form-message');
+
+      if (contactForm && contactMessage) {
+        contactForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          contactMessage.textContent = '';
+          contactMessage.className = 'form-message';
+
+          if (!contactForm.checkValidity()) {
+            contactMessage.textContent = 'Por favor, completa correctamente los campos obligatorios antes de enviar.';
+            contactMessage.classList.add('form-message--error');
+            contactForm.querySelector(':invalid')?.focus();
+            return;
+          }
+
+          const formData = new FormData(contactForm);
+          const name = formData.get('Nombre') || '';
+          const email = formData.get('Correo') || '';
+          const subject = formData.get('Asunto') || 'Contacto desde el portafolio';
+          const phone = formData.get('Teléfono') || '';
+          const message = formData.get('Mensaje') || '';
+          const body = `Nombre: ${name}\nCorreo: ${email}\nTeléfono: ${phone}\n\n${message}`;
+          const mailtoLink = `mailto:jchambilla@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          contactMessage.textContent = 'Preparando tu mensaje... Se abrirá tu cliente de correo electrónico.';
+          contactMessage.classList.add('form-message--success');
+          window.location.href = mailtoLink;
+        });
       }
     });
   </script>
